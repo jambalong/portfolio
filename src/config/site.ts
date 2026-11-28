@@ -6,9 +6,9 @@ export const SITE = {
   email: 'johnalvin@ambalong.dev',
   github: 'https://github.com/jambalong',
   linkedin: 'https://www.linkedin.com/in/jambalong/',
-  x: 'https://x.com/coldbootdev',
-  youtube: 'https://www.youtube.com/@coldbootdev',
-  xHandle: '@coldbootdev',
+  x: 'https://x.com/ambalongdev',
+  youtube: 'https://www.youtube.com/@ambalongdev',
+  xHandle: '@ambalongdev',
   kitFormId: '10191717',
   goatcounterCode: 'jambalong',
 };

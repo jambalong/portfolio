@@ -175,5 +175,5 @@ This project is open source and available under the [MIT License](LICENSE).
 ## Connect
 
 - **GitHub:** [@jambalong](https://github.com/jambalong)
-- **X:** [@coldbootdev](https://x.com/coldbootdev)
+- **X:** [@ambalongdev](https://x.com/ambalongdev)
 - **Email:** [johnalvin@ambalong.dev](mailto:johnalvin@ambalong.dev)
