@@ -612,6 +612,32 @@ button:not(:disabled),
   }
 }
 
+.aether-feature {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  padding: 24px;
+  align-items: center;
+}
+.aether-shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+.aether-shots img {
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 768px) {
+  .aether-feature {
+    grid-template-columns: 1fr 400px;
+    gap: 40px;
+  }
+}
+
 .text-link {
   color: var(--dt-accent-text);
   text-decoration: underline;

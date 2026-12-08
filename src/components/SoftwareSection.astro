@@ -4,6 +4,8 @@ import Section from './Section.astro';
 import ProjectLogs from './ProjectLogs.astro';
 import panguDialog from '../assets/pangu-plan-dialog.png';
 import lunrPhone from '../assets/lunrfast-phone-dark.png';
+import blueMagic from '../assets/aetherphone-blue-magic.png';
+import spellDetail from '../assets/aetherphone-spell.png';
 ---
 
 <Section id="software" surface>
@@ -55,13 +57,27 @@ import lunrPhone from '../assets/lunrfast-phone-dark.png';
       </div>
     </article>
 
-    <article class="dt-card dt-card-on-surface proj p-6 mt-6">
-      <p class="dt-eyebrow mb-3">C# · Open source</p>
-      <h3 class="dt-display mb-4 project-title">Aetherphone</h3>
-      <p class="dt-body mb-6">
-        I contribute to Aetherphone, an open source plugin that puts a phone inside Final Fantasy XIV. Most of my recent work is on its Collections app.
-      </p>
-      <a href="https://gitlab.com/aetherphone/ffxiv-aetherphone" target="_blank" rel="noopener noreferrer" class="dt-btn-ghost">Code</a>
+    <article class="dt-card dt-card-on-surface proj aether-feature mt-6">
+      <div>
+        <p class="dt-eyebrow mb-3">C# · Open source</p>
+        <h3 class="dt-display mb-4 project-title">Aetherphone</h3>
+        <p class="dt-body mb-6">
+          I contribute to Aetherphone, an open source plugin that puts a phone inside Final Fantasy XIV. Most of my recent work is on its Collections app. The Blue Magic screens shown here are still in the works.
+        </p>
+        <a href="https://gitlab.com/aetherphone/ffxiv-aetherphone" target="_blank" rel="noopener noreferrer" class="dt-btn-ghost">Code</a>
+      </div>
+      <div class="aether-shots">
+        <Image
+          src={blueMagic}
+          alt="Aetherphone Collections app listing Blue Magic spells, with 32 of 124 collected."
+          width={440}
+        />
+        <Image
+          src={spellDetail}
+          alt="Aetherphone detail screen for the Water Cannon spell, showing its rarity and how to get it."
+          width={440}
+        />
+      </div>
     </article>
 
     <div class="grid md:grid-cols-2 gap-6 mt-6">
