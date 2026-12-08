@@ -413,14 +413,8 @@ button:not(:disabled),
 .project-feature {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
+  gap: 24px;
   padding: 24px;
-}
-@media (min-width: 1024px) {
-  .project-feature {
-    grid-template-columns: 5fr 7fr;
-    align-items: center;
-  }
 }
 .project-title {
   font-size: clamp(28px, 4vw, 40px);
@@ -428,7 +422,6 @@ button:not(:disabled),
 .shot {
   display: block;
   width: 100%;
-  max-width: 498px;
   height: auto;
   border: 1px solid var(--dt-border-strong);
 }
@@ -550,9 +543,6 @@ button:not(:disabled),
   border-color: var(--dt-accent);
 }
 
-.project-feature-logs {
-  grid-column: 1 / -1;
-}
 .project-logs {
   padding-top: 20px;
   border-top: 1px solid var(--dt-border);

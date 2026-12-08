@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import Navigation from '@/components/Navigation.astro';
 import Footer from '@/components/Footer.astro';
-import panguDialog from '../../assets/pangu-plan-dialog.png';
+import panguShot from '../../assets/pangu-inventory.png';
 
 const tags = ['Ruby on Rails 8.1', 'Hotwire', 'PostgreSQL', 'Docker', 'Kamal 2', 'RubyLLM', 'GitHub Actions'];
 ---
@@ -23,9 +23,9 @@ const tags = ['Ruby on Rails 8.1', 'Hotwire', 'PostgreSQL', 'Docker', 'Kamal 2',
       </p>
 
       <Image
-        src={panguDialog}
-        alt="Pangu Terminal plan dialog for the character Shorekeeper, with level set from 1 to 90 and five skill sliders."
-        width={498}
+        src={panguShot}
+        alt="Pangu Terminal inventory page for one plan, with green bars on materials you have enough of and red bars on ones you are short of."
+        width={1052}
         class="shot mb-10"
       />
 
