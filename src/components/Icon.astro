@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: 'github' | 'rss' | 'mail' | 'x' | 'youtube';
+  name: 'github' | 'linkedin' | 'mail' | 'x' | 'youtube' | 'menu' | 'close';
   size?: number;
 }
 const { name, size = 18 } = Astro.props;
@@ -29,13 +29,15 @@ const { name, size = 18 } = Astro.props;
           <path d="M9 18c-4.51 2-5-2-7-2" />
         </>
       )}
-      {name === 'rss' && (
+      {name === 'linkedin' && (
         <>
-          <path d="M4 11a9 9 0 0 1 9 9" />
-          <path d="M4 4a16 16 0 0 1 16 16" />
-          <circle cx="5" cy="19" r="1" />
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+          <rect width="4" height="12" x="2" y="9" />
+          <circle cx="4" cy="4" r="2" />
         </>
       )}
+      {name === 'menu' && <path d="M4 6h16M4 12h16M4 18h16" />}
+      {name === 'close' && <path d="M18 6 6 18M6 6l12 12" />}
       {name === 'youtube' && (
         <>
           <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />

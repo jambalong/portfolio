@@ -44,7 +44,6 @@ const jsonLd = {
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalURL} />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title="John Alvin Ambalong" href={new URL('rss.xml', Astro.site)} />
 
     <!-- Open Graph -->
     <meta property="og:type" content={ogType} />
@@ -85,9 +84,13 @@ const jsonLd = {
     <noscript>
       <style>
         /* Without JavaScript the phone menu button does nothing, so show the links. */
-        nav[aria-label="Main"] { flex-wrap: wrap; gap: 8px; }
-        .nav-desktop { display: flex !important; flex-wrap: wrap; }
-        .nav-mobile-btn { display: none !important; }
+        @media (max-width: 767px) {
+          html { scroll-padding-top: 0; }
+          .site-header { position: static; }
+          .site-nav { flex-wrap: wrap; }
+          .nav-links { display: flex; position: static; order: 1; width: 100%; flex-direction: row; flex-wrap: wrap; padding: 0; border: 0; }
+          .nav-menu-btn { display: none; }
+        }
       </style>
     </noscript>
   </head>

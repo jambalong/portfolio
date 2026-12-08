@@ -1,18 +1,13 @@
 ---
 import { Image } from 'astro:assets';
+import Section from './Section.astro';
+import ProjectLogs from './ProjectLogs.astro';
 import panguDialog from '../assets/pangu-plan-dialog.png';
 import lunrPhone from '../assets/lunrfast-phone-dark.png';
 ---
 
-<section id="projects" class="dt-surface dt-section">
-  <div class="w-full max-w-4xl mx-auto px-6">
-    <div class="section-head">
-      <div>
-        <p class="dt-eyebrow mb-3">Projects</p>
-        <h2 class="dt-display dt-h2">Things I've <em>built</em></h2>
-      </div>
-      <span class="section-num" aria-hidden="true">03</span>
-    </div>
+<Section id="software" surface>
+    <Fragment slot="title">Things I've <em>built</em></Fragment>
 
     <article class="dt-card dt-card-on-surface proj project-feature">
       <a href="/projects/pangu-terminal/" class="project-feature-img block">
@@ -35,9 +30,12 @@ import lunrPhone from '../assets/lunrfast-phone-dark.png';
           <a href="https://github.com/jambalong/pangu-terminal" target="_blank" rel="noopener noreferrer" class="dt-btn-ghost">Code</a>
         </div>
       </div>
+      <div class="project-feature-logs">
+        <ProjectLogs project="pangu-terminal" />
+      </div>
     </article>
 
-    <article class="dt-card dt-card-on-surface proj proj-blue lunr-feature mt-6">
+    <article class="dt-card dt-card-on-surface proj lunr-feature mt-6">
       <div>
         <p class="dt-eyebrow mb-3">In progress</p>
         <h3 class="dt-display mb-4 project-title">LunrFast</h3>
@@ -58,7 +56,7 @@ import lunrPhone from '../assets/lunrfast-phone-dark.png';
     </article>
 
     <div class="grid md:grid-cols-2 gap-6 mt-6">
-      <article class="dt-card dt-card-on-surface proj proj-orange p-6 flex flex-col">
+      <article class="dt-card dt-card-on-surface proj p-6 flex flex-col">
         <p class="dt-eyebrow mb-3">PowerShell</p>
         <p class="dt-body mb-6 flex-1">
           A PowerShell script that checks whether a PC's boot manager is signed with the Windows UEFI CA 2023 certificate. PowerShell's built-in signature commands report the wrong issuer for EFI files, so the script reads the certificate another way.
@@ -68,7 +66,7 @@ import lunrPhone from '../assets/lunrfast-phone-dark.png';
         </div>
       </article>
 
-      <article class="dt-card dt-card-on-surface proj proj-pink p-6 flex flex-col">
+      <article class="dt-card dt-card-on-surface proj p-6 flex flex-col">
         <p class="dt-eyebrow mb-3">Ruby</p>
         <p class="dt-body mb-6 flex-1">
           Two-player chess in the terminal, written in plain Ruby. To test for checkmate it copies the board and tries each possible move.
@@ -78,5 +76,4 @@ import lunrPhone from '../assets/lunrfast-phone-dark.png';
         </div>
       </article>
     </div>
-  </div>
-</section>
+</Section>

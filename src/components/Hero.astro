@@ -4,7 +4,9 @@ import { SITE } from '../config/site';
 
 const links = [
   { href: SITE.github, label: 'GitHub', icon: 'github', external: true },
-  { href: '/rss.xml', label: 'RSS', icon: 'rss', external: false },
+  { href: SITE.linkedin, label: 'LinkedIn', icon: 'linkedin', external: true },
+  { href: SITE.x, label: 'X', icon: 'x', external: true },
+  { href: SITE.youtube, label: 'YouTube', icon: 'youtube', external: true },
   { href: `mailto:${SITE.email}`, label: 'Email', icon: 'mail', external: false },
 ] as const;
 ---
@@ -29,8 +31,7 @@ const links = [
         </p>
 
         <div class="flex flex-wrap items-center gap-4">
-          <a href="/blog/" class="dt-btn-primary">Read the posts</a>
-          <a href="#subscribe" class="dt-btn-ghost">Get posts by email</a>
+          <a href={`mailto:${SITE.email}`} class="dt-btn-primary">Contact</a>
 
           <div class="flex items-center gap-1">
             {
@@ -53,9 +54,9 @@ const links = [
       <figure class="m-0">
         <div class="code-card">
           <div class="code-card-bar">
-            <span class="code-card-dot" style="background: var(--dt-red)"></span>
-            <span class="code-card-dot" style="background: var(--dt-orange)"></span>
-            <span class="code-card-dot" style="background: var(--dt-green)"></span>
+            <span class="code-card-dot"></span>
+            <span class="code-card-dot"></span>
+            <span class="code-card-dot"></span>
             <span class="dt-mono ml-2">config/deploy.yml</span>
           </div>
 <pre><code><span class="code-k">env</span>:
@@ -63,7 +64,7 @@ const links = [
     - <span class="code-v">DATABASE_URL</span></code></pre>
         </div>
         <figcaption class="dt-mono mt-3">
-          From <a href="/blog/rails-kamal-deployment-errors/" class="subscribe-link">my post on Kamal deployment errors</a>.
+          From <a href="/logs/rails-kamal-deployment-errors/" class="text-link">my post on Kamal deployment errors</a>.
         </figcaption>
       </figure>
     </div>

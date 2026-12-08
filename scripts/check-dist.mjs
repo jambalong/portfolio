@@ -19,9 +19,9 @@ const FORBIDDEN = [
   /engineering role/i, /jobtitle/i,
 ];
 // An old post addresses "aspiring software engineers" as a group. See SPEC 0.5.
-const ALLOW = [{ file: 'blog/my-approach-to-self-study/index.html', pattern: /software engineer/i }];
+const ALLOW = [{ file: 'logs/my-approach-to-self-study/index.html', pattern: /software engineer/i }];
 // Em dashes are banned in site copy. Individual posts are John Alvin's own writing and are skipped.
-const isPost = (f) => /^blog\/[^/]+\/index\.html$/.test(f);
+const isPost = (f) => /^logs\/[^/]+\/index\.html$/.test(f);
 
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? walk(join(dir, e.name)) : [join(dir, e.name)]);

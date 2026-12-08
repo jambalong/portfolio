@@ -9,6 +9,5 @@ export const SITE = {
   x: 'https://x.com/ambalongdev',
   youtube: 'https://www.youtube.com/@ambalongdev',
   xHandle: '@ambalongdev',
-  kitFormId: '10191717',
   goatcounterCode: 'jambalong',
 };

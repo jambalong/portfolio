@@ -1,6 +1,11 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export type Post = CollectionEntry<'blog'>;
+export type Project = NonNullable<Post['data']['project']>;
+
+export function postUrl(post: Post): string {
+  return `/logs/${post.slug}/`;
+}
 
 export async function getPosts(): Promise<Post[]> {
   const posts = await getCollection('blog');

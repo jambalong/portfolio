@@ -3,6 +3,7 @@ title: "Wuthering Waves Planner: Rails + PostgreSQL"
 date: "2025-10-26"
 description: "A portfolio project combining a materials calculator, database design, and Kamal deployment. Here's my planning and tech choices."
 tags: ["Ruby on Rails", "Web Development", "Project Planning"]
+project: "pangu-terminal"
 ---
 
 Fall quarter started a few weeks ago and I've been picking a portfolio project. I wanted something with actual technical problems to solve, not another CRUD app.
