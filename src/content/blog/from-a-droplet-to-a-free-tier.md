@@ -4,13 +4,14 @@ seoTitle: "Moving a Rails 8 App from Kamal on DigitalOcean to Render and Neon"
 description: "Why Pangu Terminal went offline in July, and the four small commits it took to bring it back on Render with a Neon database."
 date: "2026-08-14"
 tags: ["Ruby on Rails", "DevOps", "Kamal", "Render"]
+project: "pangu-terminal"
 ---
 
-When I [picked this project](/blog/wuthering-waves-planner-rails-postgresql/) in October 2025, I wrote that I was using Kamal on a DigitalOcean droplet "instead of something managed like Render". I wanted to know how to run my own deployments. Almost ten months later the app runs on Render. This is how that happened.
+When I [picked this project](/logs/wuthering-waves-planner-rails-postgresql/) in October 2025, I wrote that I was using Kamal on a DigitalOcean droplet "instead of something managed like Render". I wanted to know how to run my own deployments. Almost ten months later the app runs on Render. This is how that happened.
 
 ## What the Droplet Setup Grew Into
 
-After [the first round of errors](/blog/rails-kamal-deployment-errors/), deploying was a command I ran by hand. In January I moved to a new droplet with upgraded specs.
+After [the first round of errors](/logs/rails-kamal-deployment-errors/), deploying was a command I ran by hand. In January I moved to a new droplet with upgraded specs.
 
 On May 10 I added a deploy job to the GitHub Actions workflow. It ran on pushes to `main`, after every other job in the workflow had passed. It took three more commits that day to get working. The runner didn't have Kamal installed, so I added a `gem install kamal` step. Then the secrets. I first passed them to the deploy step as environment variables, and ended up writing the secrets file that Kamal reads:
 
@@ -57,7 +58,7 @@ if [ "${@: -2:1}" == "./bin/rails" ] && [ "${@: -1:1}" == "server" ]; then
 fi
 ```
 
-Running seeds on every boot is only safe because of how they are written. They use `find_or_initialize_by` and run inside a transaction, which I covered in [the schema post](/blog/building-the-pangu-terminal-schema/). Rerunning them doesn't create duplicates.
+Running seeds on every boot is only safe because of how they are written. They use `find_or_initialize_by` and run inside a transaction, which I covered in [the schema post](/logs/building-the-pangu-terminal-schema/). Rerunning them doesn't create duplicates.
 
 The second change allowed the new hostname in the production config:
 

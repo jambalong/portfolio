@@ -4,9 +4,10 @@ seoTitle: "3-to-1 Crafting Math in a Rails Service Object"
 description: "How Pangu Terminal works out what you can craft from spare lower-tier materials, and the mistakes I made getting there."
 date: "2026-03-13"
 tags: ["Ruby on Rails", "Service Objects", "Testing"]
+project: "pangu-terminal"
 ---
 
-When I [planned Pangu Terminal](/blog/wuthering-waves-planner-rails-postgresql/), the last phase included inventory tracking "so the planner subtracts what you already have". Subtraction was the easy half. In Wuthering Waves, weapon and skill materials come in four tiers, and three of one tier can be crafted into one of the next. A player with none of a tier and a pile of the tier below isn't really missing anything. I wanted the inventory page to say so.
+When I [planned Pangu Terminal](/logs/wuthering-waves-planner-rails-postgresql/), the last phase included inventory tracking "so the planner subtracts what you already have". Subtraction was the easy half. In Wuthering Waves, weapon and skill materials come in four tiers, and three of one tier can be crafted into one of the next. A player with none of a tier and a pile of the tier below isn't really missing anything. I wanted the inventory page to say so.
 
 ## Grouping Materials Into Families
 
@@ -25,7 +26,7 @@ if grouped && data[:rarity] == 2
 end
 ```
 
-All four Cadence items end up with `cadence-seed`. This depends on each family being listed lowest tier first in the seed data. The rest of the seeding setup is in [the schema post](/blog/building-the-pangu-terminal-schema/).
+All four Cadence items end up with `cadence-seed`. This depends on each family being listed lowest tier first in the seed data. The rest of the seeding setup is in [the schema post](/logs/building-the-pangu-terminal-schema/).
 
 ## One Tier Down
 

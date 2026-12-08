@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import Section from './Section.astro';
+import { SITE } from '../config/site';
+import profile from '../assets/profile.jpg';
+---
+
+<Section id="about">
+  <Fragment slot="title">You found <em>me.</em></Fragment>
+
+  <div class="about-body">
+    <Image
+      src={profile}
+      alt="Portrait of John Alvin, smiling, wearing dark-framed glasses and a black sweater."
+      width={480}
+      class="about-photo"
+    />
+
+    <div class="flex flex-col gap-5">
+      <p class="dt-body">I'm John Alvin. I live in Washington state. I build software and write about it.</p>
+      <p class="dt-body">Most of what I build is Rails with Hotwire. I also write C# and PowerShell.</p>
+      <p class="dt-body">
+        I studied software design at community college and finished in 2026. Most of what I know came from building things on my own, outside of class.
+      </p>
+      <p class="dt-body">
+        The biggest thing I've finished is <a href="/projects/pangu-terminal/">Pangu Terminal</a>, a planner for the game Wuthering Waves. Right now I'm building <a href="https://lunr.fast">LunrFast</a>, an intermittent fasting app. It's in early testing.
+      </p>
+      <p class="dt-body">
+        The posts here are about things I've built and the errors I hit. The one about <a href="/logs/rails-kamal-deployment-errors/">Kamal deployment errors</a> is a good example.
+      </p>
+    </div>
+
+    <h3 class="dt-display page-h3">Contact</h3>
+    <ul class="page-list dt-body">
+      <li>Email is the best way to reach me: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</li>
+    </ul>
+
+    <h3 class="dt-display page-h3">Elsewhere</h3>
+    <ul class="page-list dt-body">
+      <li>Code and work: <a href={SITE.github}>GitHub</a>, <a href={SITE.linkedin}>LinkedIn</a>.</li>
+      <li>Posts and video: <a href={SITE.x}>X</a>, <a href={SITE.youtube}>YouTube</a>.</li>
+    </ul>
+  </div>
+</Section>

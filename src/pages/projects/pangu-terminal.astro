@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
-import Navigation from '@/components/Navigation';
+import Navigation from '@/components/Navigation.astro';
 import Footer from '@/components/Footer.astro';
 import panguDialog from '../../assets/pangu-plan-dialog.png';
 
@@ -12,7 +12,7 @@ const tags = ['Ruby on Rails 8.1', 'Hotwire', 'PostgreSQL', 'Docker', 'Kamal 2',
   title="Pangu Terminal | John Alvin Ambalong"
   description="A progression planner for the game Wuthering Waves, built with Rails 8. What it does and how it is built."
 >
-  <Navigation client:load pathname={Astro.url.pathname} />
+  <Navigation />
 
   <main id="main-content" class="dt-bg page-main">
     <article class="page-column">
@@ -44,9 +44,9 @@ const tags = ['Ruby on Rails 8.1', 'Hotwire', 'PostgreSQL', 'Docker', 'Kamal 2',
       <ul class="page-list dt-body">
         <li>Rails 8.1 with Hotwire. Changing an inventory amount re-renders the affected rows with Turbo Streams. There is no page reload and no front-end framework.</li>
         <li>The game rules live in service objects, outside the controllers, so each rule can be tested on its own.</li>
-        <li>PostgreSQL. Plan results are stored as JSONB. I wrote about <a href="/blog/building-the-pangu-terminal-schema/">the schema</a>.</li>
+        <li>PostgreSQL. Plan results are stored as JSONB. I wrote about <a href="/logs/building-the-pangu-terminal-schema/">the schema</a>.</li>
         <li>A versioned REST API with seven endpoints. API keys are bearer tokens. Only a SHA-256 hash of each key is stored, so a key is shown once, when you create it. Each key is limited to 60 requests a minute.</li>
-        <li>The capstone was deployed with Docker and Kamal 2 on a DigitalOcean droplet. I wrote about <a href="/blog/rails-kamal-deployment-errors/">the deployment errors</a>. The demo is hosted on Render now.</li>
+        <li>The capstone was deployed with Docker and Kamal 2 on a DigitalOcean droplet. I wrote about <a href="/logs/rails-kamal-deployment-errors/">the deployment errors</a>. The demo is hosted on Render now.</li>
         <li>Tests run in GitHub Actions on every pull request.</li>
         <li>The advice feature uses the RubyLLM gem.</li>
       </ul>
@@ -59,7 +59,7 @@ const tags = ['Ruby on Rails 8.1', 'Hotwire', 'PostgreSQL', 'Docker', 'Kamal 2',
       <ul class="page-list dt-body">
         <li><a href="https://github.com/jambalong/pangu-terminal" target="_blank" rel="noopener noreferrer">Code on GitHub</a></li>
         <li><a href="https://panguterminal.ambalong.dev" target="_blank" rel="noopener noreferrer">Live demo</a></li>
-        <li><a href="/blog/wuthering-waves-planner-rails-postgresql/">Why I picked this project</a></li>
+        <li><a href="/logs/wuthering-waves-planner-rails-postgresql/">Why I picked this project</a></li>
       </ul>
 
       <p class="dt-body mt-10">The project is finished. I'm not adding features.</p>

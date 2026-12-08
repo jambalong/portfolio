@@ -1,30 +1,32 @@
 # ambalong.dev
 
-My personal site: a blog, a few projects, and an email signup. Built with Astro, React and Tailwind CSS. It uses a custom dark theme with a near-black palette and purple accents.
+My personal site: one page with an introduction, my software and my logs. Built with Astro and Tailwind CSS. It uses a custom dark theme with a near-black palette and one purple accent.
 
 **Live Site:** [ambalong.dev](https://ambalong.dev)
 
 ## Tech Stack
 
 - **Framework:** [Astro](https://astro.build) for static site generation
-- **UI Components:** Astro components, plus one React island (the navigation) with TypeScript
-- **Icons:** Lucide React in the navigation, inline SVG elsewhere
+- **UI Components:** Astro components with TypeScript
+- **Icons:** inline SVG
 - **Styling:** Tailwind CSS v4 with a custom dark theme
 - **Syntax Highlighting:** Shiki with the Vesper theme
 - **Content:** Markdown via Astro Content Collections
-- **Email signup:** a plain HTML form that posts to Kit
 - **Analytics:** GoatCounter, production builds only
 - **Deployment:** Netlify
 
 ## Pages
 
-- `/` home: hero, the newest post featured above the next two, email signup, projects
-- `/blog/` every post, newest first, with older posts grouped at the bottom
-- `/blog/<slug>/` one post, with a signup block at the end
-- `/about/` a short introduction and contact links
-- `/privacy/` what the site collects (Kit signup, GoatCounter) and how to ask for deletion
+- `/` one page with a sticky nav and these sections:
+  - hero
+  - `#about` photo, introduction and contact links
+  - `#software` project cards, each listing the logs that belong to it
+  - `#logs` every post, newest first, with archived posts under "Older"
+- `/logs/<slug>/` one post
+- `/privacy/` what the site collects (GoatCounter) and how to ask for deletion
 - `/projects/pangu-terminal/` what the project does and how it is built
-- `/rss.xml` feed of all posts
+
+`public/_redirects` sends the old `/blog/`, `/about/` and `/rss.xml` URLs to their new places on Netlify. The dev and preview servers do not apply it.
 
 ## Getting Started
 
@@ -65,19 +67,24 @@ Visit `http://localhost:4321` to see your local site.
 ├── src/
 │   ├── assets/                   # Images processed by Astro
 │   ├── components/
+│   │   ├── Navigation.astro
 │   │   ├── Hero.astro
+│   │   ├── Section.astro         # Shared wrapper for home page sections
+│   │   ├── AboutSection.astro
+│   │   ├── SoftwareSection.astro
+│   │   ├── ProjectLogs.astro     # The log list on a project card
+│   │   ├── LogsSection.astro
 │   │   ├── PostList.astro
-│   │   ├── Subscribe.astro
-│   │   ├── ProjectsSection.astro
 │   │   ├── Footer.astro
-│   │   ├── Icon.astro
-│   │   └── Navigation.tsx        # The only React island
-│   ├── config/site.ts            # Name, links, Kit form ID, GoatCounter code
+│   │   └── Icon.astro
+│   ├── config/
+│   │   ├── sections.ts           # Home page sections, used by the nav
+│   │   └── site.ts               # Name, links, GoatCounter code
 │   ├── content/
-│   │   ├── blog/                 # Blog posts (Markdown)
+│   │   ├── blog/                 # Posts (Markdown)
 │   │   └── config.ts             # Content collection schema
 │   ├── layouts/Layout.astro
-│   ├── lib/posts.ts              # Post sorting, read time, date format
+│   ├── lib/posts.ts              # Post sorting, URLs, read time, date format
 │   ├── pages/
 │   └── styles/global.css
 ├── astro.config.mjs
@@ -86,12 +93,12 @@ Visit `http://localhost:4321` to see your local site.
 
 ## Configuration
 
-Two values in `src/config/site.ts` turn features on. Both are set for the live site:
+`goatcounterCode` in `src/config/site.ts` is the GoatCounter site code. When it is empty, or in a dev build, no analytics script is added.
 
-- `kitFormId`: the ID of the Kit form. When empty, the signup form is hidden and the pages link to the RSS feed instead.
-- `goatcounterCode`: the GoatCounter site code. When empty, or in a dev build, no analytics script is added.
+## Adding a section
 
-The signup form posts straight to Kit with no JavaScript, so a new subscriber lands on a page hosted by Kit. The confirmation email and that page are edited in Kit.
+1. Add a line to `src/config/sections.ts`. The nav link and the section number come from it.
+2. Add a component that wraps its content in `<Section id="...">`, and place it in `src/pages/index.astro` in the same order.
 
 ## Design System
 
@@ -105,11 +112,6 @@ The signup form posts straight to Kit with no JavaScript, so a new subscriber la
 --dt-muted:         #8f8fa8  /* Labels, dates, tags */
 --dt-accent:        #7c6aff  /* Borders, fills, the italic word in headings */
 --dt-accent-text:   #9d8fff  /* Small purple text: eyebrows, links */
---dt-green:         #6affb0  /* Subscribe button, code values */
---dt-orange:        #ff9f6a  /* Per-project accent */
---dt-blue:          #8fbbea  /* Per-project accent */
---dt-pink:          #ff8fd0  /* Per-project accent */
---dt-red:           #ff6a6a  /* Window dots in the hero code card */
 ```
 
 The hero also has a faint grid texture (`.hero-texture`) and a purple glow (`.hero-glow-xl`) behind the name.
@@ -130,11 +132,13 @@ The hero also has a faint grid texture (`.hero-texture`) and a purple glow (`.he
 - `.dt-tag` for tags
 - `.dt-card` for surface cards
 - `.dt-btn-primary` and `.dt-btn-ghost` for buttons
-- `.blog-article` for blog post typography
+- `.blog-article` for post typography
 
-## Adding Blog Posts
+Code blocks in posts keep the colors of the Vesper syntax theme.
 
-Create a Markdown file in `src/content/blog/`:
+## Adding Posts
+
+Create a Markdown file in `src/content/blog/`. It is published at `/logs/<file name>/`.
 
 ```markdown
 ---
@@ -152,17 +156,18 @@ Your content here.
 
 - `title` (required): Post title
 - `seoTitle` (optional): Used in the page `<title>` in place of `title`
-- `description` (required): Meta description and the text shown in the post list
+- `description` (required): Meta description and the text shown in the logs list
 - `date` (required): Publication date
 - `thumbnail` (optional): Path to an image in `/public`, used as the social card for the post. No current post sets one, so they all use `/og-image.png`
 - `tags` (required): Array of topic tags
-- `archived` (optional, default `false`): Moves the post under "Older posts" on `/blog/`
+- `archived` (optional, default `false`): Moves the post under "Older" in the logs list
+- `project` (optional): Lists the post on that project's card. The allowed values are in `src/content/config.ts`, currently `pangu-terminal`
 
 Read time is computed from the post body at 200 words a minute.
 
 ## The check script
 
-`npm run check` builds the site, then scans text files in `dist/` for strings that should not appear, and for em dashes outside blog posts. Extra patterns can go in a `.forbidden.local` file, one per line. That file is ignored by git.
+`npm run check` builds the site, then scans text files in `dist/` for strings that should not appear, and for em dashes outside post pages. Extra patterns can go in a `.forbidden.local` file, one per line. That file is ignored by git.
 
 ## Deployment
 

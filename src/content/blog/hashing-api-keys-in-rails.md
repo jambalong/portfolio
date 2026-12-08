@@ -4,6 +4,7 @@ seoTitle: "Storing API Keys as SHA-256 Digests in Rails and Showing the Token On
 description: "How I moved Pangu Terminal's API keys from plain-text tokens to SHA-256 digests, and the smaller changes that came with it."
 date: "2026-03-04"
 tags: ["Ruby on Rails", "API", "Security"]
+project: "pangu-terminal"
 ---
 
 Pangu Terminal has a small REST API. Every request carries a bearer token, and the token maps to an API key that belongs to a user. For the first week the API existed, those tokens sat in the database as plain text. This is how I changed that, and what else had to change around it.

@@ -4,6 +4,7 @@ seoTitle: "Deploying Rails 8 with Kamal 2: Every Error I Hit and How I Solved It
 date: "2025-11-05"
 description: "Every error I hit deploying a Rails 8 app with Kamal on a DigitalOcean droplet, and what actually fixed them."
 tags: ["Ruby on Rails", "DevOps", "Kamal", "PostgreSQL"]
+project: "pangu-terminal"
 ---
 
 I decided to set up deployment before writing any application code. The idea was to avoid the situation where you build everything locally and then spend a week fighting infrastructure at the end. That was the right call, but it still took a while to get the server stable. Here's every error I hit and what fixed it.

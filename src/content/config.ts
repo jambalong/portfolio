@@ -10,6 +10,7 @@ const blog = defineCollection({
     thumbnail: z.string().optional(),
     tags: z.array(z.string()),
     archived: z.boolean().default(false),
+    project: z.enum(['pangu-terminal']).optional(),
   }),
 });
 

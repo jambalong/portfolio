@@ -4,13 +4,14 @@ seoTitle: "Calling an LLM from Rails Without Blocking or Breaking the Page"
 description: "What I changed after adding an LLM feature to Pangu Terminal so that a slow or failed API call can't take the page down with it."
 date: "2026-05-08"
 tags: ["Ruby on Rails", "Hotwire", "LLM"]
+project: "pangu-terminal"
 ---
 
 In May I added a farming advisor to Pangu Terminal. The optimizer page already worked out what you are missing and ranked where to farm it. The advisor sends those numbers to a language model through the RubyLLM gem and prints a few sentences of advice. Most of the work was making sure the page survives when the API is slow or fails.
 
 ## Give the Model Numbers
 
-I didn't want the model doing crafting math. A model can get arithmetic wrong and still write it up as if it were certain. [The synthesis service](/blog/teaching-an-inventory-to-craft/) only looked one tier down, so I added a `chain_coverage` method that walks a whole material family from the bottom:
+I didn't want the model doing crafting math. A model can get arithmetic wrong and still write it up as if it were certain. [The synthesis service](/logs/teaching-an-inventory-to-craft/) only looked one tier down, so I added a `chain_coverage` method that walks a whole material family from the bottom:
 
 ```ruby
 # Walk bottom-up: pool represents units available at each tier

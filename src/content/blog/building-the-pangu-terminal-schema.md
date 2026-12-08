@@ -4,9 +4,10 @@ seoTitle: "Modeling Game Data in Rails: Cost Tables, JSONB, and Idempotent Seeds
 date: "2025-12-08"
 description: "How I modeled a complex game dataset in PostgreSQL: cost tables, mapping tables, JSONB outputs, and the seeding patterns that kept it maintainable."
 tags: ["Ruby on Rails", "PostgreSQL", "Database Design", "Project Planning"]
+project: "pangu-terminal"
 ---
 
-With the app live and stable after [the deployment battle](/blog/rails-kamal-deployment-errors), it was finally time to actually build something. And the first real decision wasn't writing a single line of application code. It was figuring out the database.
+With the app live and stable after [the deployment battle](/logs/rails-kamal-deployment-errors/), it was finally time to actually build something. And the first real decision wasn't writing a single line of application code. It was figuring out the database.
 
 I knew from the start that Pangu Terminal was going to be data-heavy. The whole point of the planner is to calculate exactly how many materials a player needs to fully ascend a character or weapon. That means I needed the game's data modeled accurately and queryable, all of it, before I could write a single calculator method.
 
