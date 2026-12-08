@@ -504,53 +504,10 @@ button:not(:disabled),
   background: radial-gradient(ellipse at center, rgba(124, 106, 255, 0.16) 0%, transparent 65%);
   pointer-events: none;
 }
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 40px;
-  align-items: start;
-}
-@media (min-width: 900px) {
-  .hero-grid {
-    grid-template-columns: 1fr 360px;
-    gap: 56px;
-  }
-}
 .stagger > * {
   animation: fade-in-up 0.45s ease-out both;
   animation-delay: calc(var(--i, 0) * 70ms);
 }
-
-.code-card {
-  border: 1px solid var(--dt-border-strong);
-  background: var(--dt-surface);
-  box-shadow: 0 24px 60px -24px rgba(124, 106, 255, 0.35);
-}
-.code-card-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--dt-border);
-}
-.code-card-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--dt-border-strong);
-}
-.code-card pre {
-  margin: 0;
-  padding: 20px 18px;
-  font-family: "DM Mono", monospace;
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--dt-text);
-  overflow-x: auto;
-}
-.code-k { color: var(--dt-accent-text); }
-.code-v { color: var(--dt-mid); }
-.code-c { color: var(--dt-muted); }
 
 .section-head {
   display: flex;
