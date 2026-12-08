@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Section from './Section.astro';
 import ProjectLogs from './ProjectLogs.astro';
-import panguDialog from '../assets/pangu-plan-dialog.png';
+import panguShot from '../assets/pangu-inventory.png';
 import lunrPhone from '../assets/lunrfast-phone-dark.png';
 import blueMagic from '../assets/aetherphone-blue-magic.png';
 import spellDetail from '../assets/aetherphone-spell.png';
@@ -14,9 +14,9 @@ import spellDetail from '../assets/aetherphone-spell.png';
     <article class="dt-card dt-card-on-surface proj project-feature">
       <a href="/projects/pangu-terminal/" class="project-feature-img block">
         <Image
-          src={panguDialog}
-          alt="Pangu Terminal plan dialog for the character Shorekeeper, with level set from 1 to 90 and five skill sliders."
-          width={498}
+          src={panguShot}
+          alt="Pangu Terminal inventory page for one plan, with green bars on materials you have enough of and red bars on ones you are short of."
+          width={1052}
           class="shot"
         />
       </a>
@@ -32,7 +32,7 @@ import spellDetail from '../assets/aetherphone-spell.png';
           <a href="https://github.com/jambalong/pangu-terminal" target="_blank" rel="noopener noreferrer" class="dt-btn-ghost">Code</a>
         </div>
       </div>
-      <div class="project-feature-logs">
+      <div>
         <ProjectLogs project="pangu-terminal" />
       </div>
     </article>
