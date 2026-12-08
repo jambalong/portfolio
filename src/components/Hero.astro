@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import profile from '../assets/profile.jpg';
 import { SITE } from '../config/site';
 
 const links = [
@@ -18,7 +20,15 @@ const links = [
   >
   </div>
 
-  <div class="w-full max-w-4xl mx-auto px-6 relative z-10 stagger">
+  <div class="w-full max-w-4xl mx-auto px-6 relative z-10 hero-layout">
+    <Image
+      src={profile}
+      alt="Portrait of John Alvin, smiling, wearing dark-framed glasses and a black sweater."
+      width={560}
+      class="hero-photo"
+      loading="eager"
+    />
+    <div class="stagger">
     <p class="dt-eyebrow mb-5" style="--i: 0">ambalong.dev</p>
 
     <h1 class="dt-display hero-h1-xl mb-10" style="--i: 1">John Alvin <em>Ambalong</em></h1>
@@ -26,7 +36,7 @@ const links = [
     <div style="--i: 2">
       <p class="dt-display hero-tagline mb-5">I build software and keep notes on it.</p>
       <p class="dt-body mb-10 max-w-md">
-        Most of it is Rails. The posts are about how I built things and the errors I hit.
+        Hi, I'm John Alvin. I'm a developer and a gamer in Washington state, and I love learning new things.
       </p>
 
       <div class="flex flex-wrap items-center gap-4">
@@ -48,6 +58,7 @@ const links = [
           }
         </div>
       </div>
+    </div>
     </div>
   </div>
 </section>
