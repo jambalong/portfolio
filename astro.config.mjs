@@ -11,6 +11,11 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    build: {
+      // Keep scripts in their own files so the CSP in public/_headers can
+      // allow scripts by origin instead of 'unsafe-inline'.
+      assetsInlineLimit: 0,
+    },
     resolve: {
       alias: {
         '@': new URL('./src', import.meta.url).pathname,
